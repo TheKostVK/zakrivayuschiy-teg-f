@@ -13,4 +13,346 @@
 .page {
   min-inline-size: 320px;
   min-block-size: 100dvb;
+  color: var(--text-color);
+  font-family: var(--main-font), Arial, sans-serif;
+  font-variation-settings: 'wght' var(--main-font-weight);
+  background-color: #e7e7e7;
+  background-image: var(--page-background);
+  background-attachment: fixed;
+  background-size: 4px 4px, 4px 4px, cover;
+}
+
+.content-width {
+  inline-size: var(--content-width);
+  margin-inline: auto;
+}
+
+.header {
+  display: grid;
+  place-items: center;
+  min-block-size: clamp(20.4375rem, 18.973rem + 6.248vw, 23rem);
+  margin-block-start: 100px;
+  border: 2px solid var(--accent-color);
+  padding-block: var(--header-padding-block);
+  background-color: var(--bg-color);
+}
+
+.header__logo {
+  font-family: var(--accent-font), fantasy;
+  font-size: var(--header-logo-size);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.header__title {
+  margin-block-start: 20px;
+  font-family: var(--accent-font), fantasy;
+  font-size: var(--header-title-size);
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 50px;
+  padding-block: 98px 100px;
+}
+
+.card {
+  border: 2px solid var(--accent-color);
+  background-color: var(--bg-color);
+}
+
+.card__title {
+  padding: 3px 10px;
+  border-block-end: 2px solid var(--accent-color);
+  font-size: 18px;
+  font-variation-settings: 'wght' var(--heading-font-weight);
+  line-height: 1.25;
+}
+
+.card__image-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-block-end: 2px solid var(--accent-color);
+  background-color: var(--bg-color);
+  aspect-ratio: 1 / 1;
+}
+
+.card__image {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.card__image_position_left {
+  position: absolute;
+  inset-block-start: -0.29%;
+  inset-inline-start: -49.57%;
+  inline-size: 152.14%;
+  block-size: 101.43%;
+  max-inline-size: none;
+}
+
+.card__label {
+  position: absolute;
+  inset-block-start: 25px;
+  inset-inline-end: 25px;
+  z-index: 1;
+  opacity: 0.5;
+  color: var(--text-color);
+  font-family: var(--accent-font), fantasy;
+  font-size: 14px;
+  line-height: 1;
+  text-transform: uppercase;
+  mix-blend-mode: hard-light;
+  text-shadow:
+    -1px 0 var(--label-stroke-color),
+    0 1px var(--label-stroke-color),
+    1px 0 var(--label-stroke-color),
+    0 -1px var(--label-stroke-color);
+}
+
+@supports (
+  (text-stroke: 1px var(--label-stroke-color)) or
+    (-webkit-text-stroke: 1px var(--label-stroke-color))
+) {
+  .card__label {
+    text-shadow: none;
+    -webkit-text-stroke: 1px var(--label-stroke-color);
+    text-stroke: 1px var(--label-stroke-color);
+  }
+}
+
+.card__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 25px;
+  padding: 25px;
+}
+
+.card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 28.5px;
+  align-self: stretch;
+  font-size: 18px;
+  line-height: 1.1667;
+}
+
+.card__buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid var(--accent-color);
+  padding: 9px 17px;
+  color: var(--button-hover-text-color);
+  font-family: var(--accent-font), fantasy;
+  font-size: 14px;
+  line-height: 0.9;
+  background-color: var(--bg-color);
+  cursor: pointer;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--accent-color);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease-in-out;
+}
+
+.button:hover::before {
+  transform: translateX(0);
+}
+
+.button:focus,
+.button:focus-visible {
+  outline: none;
+  box-shadow: 2px 2px 0 var(--accent-color);
+}
+
+.button__text,
+.button__icon {
+  position: relative;
+  z-index: 1;
+  color: var(--button-hover-text-color);
+  mix-blend-mode: difference;
+}
+
+.card__like-button {
+  inline-size: 130px;
+  min-block-size: 38px;
+}
+
+.card__icon-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  inline-size: 39px;
+  block-size: 38px;
+  border: 2px solid transparent;
+  padding: 0;
+  background-color: transparent;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.card__icon-button:focus {
+  outline: none;
+}
+
+.card__icon-button:focus-visible {
+  border-color: var(--accent-color);
+}
+
+.save-button {
+  gap: 8px;
+  min-inline-size: 335px;
+  min-block-size: 55px;
+  margin-block-start: 0;
+}
+
+.save-button .button__icon {
+  inline-size: 21px;
+  block-size: 21px;
+}
+
+.dialog {
+  inline-size: min(353px, calc(100vw - 34px));
+  max-inline-size: none;
+  border: 2px solid var(--accent-color);
+  padding: 28px;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+}
+
+.dialog[open] {
+  display: grid;
+  gap: 30px;
+}
+
+.dialog::backdrop {
+  background-color: rgb(0 0 0 / 0.75);
+}
+
+.dialog__content {
+  display: grid;
+  grid-template-columns: 39px 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.dialog__icon {
+  inline-size: 39px;
+  block-size: 39px;
+}
+
+.dialog__text {
+  inline-size: 234px;
+  font-family: var(--accent-font), fantasy;
+  font-size: 14px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.dialog__button {
+  inline-size: 100%;
+  min-block-size: 38px;
+  text-transform: uppercase;
+}
+
+.filter-bright {
+  filter: brightness(120%) saturate(115%);
+}
+
+.filter-grayscale {
+  filter: grayscale(0.65);
+}
+
+.filter-contrast {
+  filter: contrast(135%);
+}
+
+.filter-sepia {
+  filter: sepia(0.55);
+}
+
+.filter-hue {
+  filter: hue-rotate(45deg);
+}
+
+.filter-invert {
+  filter: invert(0.18);
+}
+
+.filter-blur {
+  filter: blur(2px);
+}
+
+.filter-multiple {
+  filter: sepia(0.35) contrast(120%) saturate(135%);
+}
+
+@media (max-width: 375px) {
+  .main {
+    padding-block-start: 100px;
+  }
+
+  .header__logo {
+    font-size: clamp(2.8125rem, 1.358rem + 7.273vw, 3.0625rem);
+  }
+
+  .card__title {
+    padding-block: 4px;
+    line-height: 1.2222;
+  }
+
+  .card__text {
+    gap: 27px;
+  }
+
+  .card__content {
+    min-block-size: 306px;
+  }
+
+  .card__label {
+    inset-inline-end: 11px;
+  }
+
+  .save-button {
+    flex-direction: column;
+    min-inline-size: 306px;
+    min-block-size: 84px;
+  }
+
+  .save-button .button__icon {
+    inline-size: 28px;
+    block-size: 28px;
+  }
+
+  .dialog {
+    padding-inline: 38px;
+    transform: translateY(-2px);
+  }
+
+  .dialog__content,
+  .dialog__button {
+    inline-size: 261px;
+  }
 }
