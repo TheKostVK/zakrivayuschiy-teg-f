@@ -11,9 +11,11 @@
 */
 
 .like-icon {
+  flex-shrink: 0;
   inline-size: 39px;
   block-size: 36px;
   color: var(--contour-color);
+  transform: translate(-5px, -3px);
 }
 
 .like-icon .heart {
@@ -115,5 +117,11 @@
     animation-iteration-count: 1;
     scroll-behavior: auto;
     transition-duration: 0.01ms;
+  }
+}
+
+@media (max-width: 375px) {
+  .like-icon {
+    transform: translate(-6px, -1px);
   }
 }
