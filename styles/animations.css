@@ -14,8 +14,8 @@
   flex-shrink: 0;
   inline-size: 39px;
   block-size: 36px;
+  margin: auto;
   color: var(--contour-color);
-  transform: translate(-5px, -3px);
 }
 
 .like-icon .heart {
@@ -120,8 +120,3 @@
   }
 }
 
-@media (max-width: 375px) {
-  .like-icon {
-    transform: translate(-6px, -1px);
-  }
-}

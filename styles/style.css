@@ -149,6 +149,7 @@
 .card__buttons {
   display: flex;
   align-items: center;
+  gap: 6px;
 }
 
 .button {
@@ -204,8 +205,9 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  inline-size: 39px;
+  inline-size: 38px;
   block-size: 38px;
+  margin-inline-start: -5px;
   border: 2px solid transparent;
   padding: 0;
   background-color: transparent;
@@ -309,7 +311,7 @@
   filter: sepia(0.35) contrast(120%) saturate(135%);
 }
 
-@media (max-width: 375px) {
+@media (max-width: 388px) {
   .main {
     padding-block-start: 100px;
   }
